@@ -247,8 +247,11 @@ s2l (Scons (Scons (Scons (Scons Snil (Ssym "newevidence")) objet)
 s2l se = error ("Expression Psil inconnue: " ++ (showSexp se))
 
 s2slots :: Sexp -> [(Label, Lexp)]
-s2slots Snil = []
--- ¡¡COMPLÉTER ICI!!
+s2slots Snil = []<
+
+s2slots (Scons precedents (Scons (Scons Snil (Ssym nom)) valeur))
+    = s2slots precedents ++ [(nom, s2l valeur)]
+    
 s2slots se = error ("Syntaxe inconnue pour attributs d'objection: "
                     ++ (showSexp se))
 
